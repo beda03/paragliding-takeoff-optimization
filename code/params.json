@@ -1,0 +1,33 @@
+{
+ "params": {
+  "a_leg": 1.7676278454278433,
+  "CL": 1.6938880512998185,
+  "tau": 1.4963561026014345,
+  "vmax": 7.5,
+  "kw": 0.2023281949266605
+ },
+ "fit": {
+  "n": 59,
+  "n_real": 20,
+  "rmse_train": 0.9523341535636677,
+  "rmse_constant": 1.7285526556202848,
+  "corr": 0.8353686953931305,
+  "rmse_cv5": 1.0464360174026657,
+  "rmse_leave_pilot_out": 1.002870778211154,
+  "at_bound": [
+   "vmax"
+  ],
+  "source": "Badem Agaci Take-off Veri Tablosu 60 satir.xlsx",
+  "real_only": false,
+  "rmse_real_rows": 0.9345830493202145,
+  "rmse_constant_real": 1.7048753620133057,
+  "rmse_real_holdout": 1.0205055314640432,
+  "params_ai_only": {
+   "a_leg": 2.044952931596854,
+   "CL": 1.739043124089912,
+   "tau": 1.4060741034146826,
+   "vmax": 7.494445687277848,
+   "kw": 0.17833984560420307
+  }
+ }
+}

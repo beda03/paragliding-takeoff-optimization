@@ -1,0 +1,13 @@
+# Only the code, data, figures and paper go to GitHub; videos, drafts and archives stay local.
+/*
+!/.gitignore
+!/README.md
+!/code/
+!/figures/
+!/Badem Agaci Take-off Veri Tablosu 60 satir.xlsx
+!/Screenshot 2026-12-12 at 12.43.28.png
+!/Screenshot 2026-12-12 at 12.43.29.png
+!/Paper - IEEE (preview).pdf
+code/archive/*.xlsx
+__pycache__/
+.DS_Store
