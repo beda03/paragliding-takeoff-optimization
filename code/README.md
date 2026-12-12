@@ -27,6 +27,7 @@ Each step reads the output of the previous one.
 | 1 | `python3 calibrate.py` | `params.json`, `calibration_fit.json` | Table I, Fig. 2–3 |
 | 1b | `python3 data_check.py` | `data_check.json` (about 1 min) | Section VI-A, video records alone vs all records |
 | 2 | `python3 optimize.py` | `results.json` (about 1 min) | Tables II–III, Fig. 4–6 |
+| 2b | `python3 failure_breakdown.py` | `failure_breakdown.json` (about 1 min) | Section VI-C, failures by cause and wind |
 | 3 | `python3 sensitivity.py` | `sensitivity.json` (about 5 min, all cores) | Table V |
 | 4 | `python3 recommend_examples.py` | `recommend_examples.json` (about 5 min) | Table IV |
 | 5 | `python3 plots.py` | `../figures/*.png` | Fig. 2–6 |
@@ -49,6 +50,7 @@ Angles: `--dir` is measured in degrees from east, positive towards south. `--com
 | `sim.py` | Point-mass take-off simulator; loads `params.json` |
 | `calibrate.py` | Fits the five simulator parameters to the data sheet; 5-fold and leave-one-pilot-out cross-validation; error on the video rows, also with the model fitted on the AI rows only |
 | `data_check.py` | Calibration on the 20 video records alone vs all records: cross-validation and bootstrap stability of the parameters |
+| `failure_breakdown.py` | Splits the test failures of the three plans by cause (crosswind, runway) and by wind class and direction |
 | `optimize.py` | Wind scenarios (SAA), fixed plan and decision rule; grid search, Nelder–Mead, CMA-ES; test on new scenarios |
 | `sensitivity.py` | Re-optimizes the rule under 16 changed assumptions |
 | `recommend.py` | Heading for a given wing, take-off weight and wind, with an independent risk check |

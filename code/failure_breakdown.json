@@ -1,0 +1,143 @@
+{
+ "deterministic_plan": {
+  "P_fail": 0.276,
+  "P_fail_crosswind": 0.0755,
+  "P_fail_runway": 0.2005,
+  "cells": {
+   "light head-on": {
+    "n": 645,
+    "P_fail": 0.3875968992248062
+   },
+   "light NE": {
+    "n": 179,
+    "P_fail": 0.547486033519553
+   },
+   "light SE": {
+    "n": 94,
+    "P_fail": 0.5106382978723404
+   },
+   "medium head-on": {
+    "n": 537,
+    "P_fail": 0.0037243947858473
+   },
+   "medium NE": {
+    "n": 154,
+    "P_fail": 0.36363636363636365
+   },
+   "medium SE": {
+    "n": 69,
+    "P_fail": 0.2753623188405797
+   },
+   "strong head-on": {
+    "n": 234,
+    "P_fail": 0.0
+   },
+   "strong NE": {
+    "n": 61,
+    "P_fail": 0.9016393442622951
+   },
+   "strong SE": {
+    "n": 27,
+    "P_fail": 0.8888888888888888
+   }
+  },
+  "d_success_mean": 4.974674628977518,
+  "d_success_p95": 7.036222132199872,
+  "d_success_max": 7.080072346226192,
+  "margin_mean": 2.3038375109192932
+ },
+ "stochastic_plan": {
+  "P_fail": 0.063,
+  "P_fail_crosswind": 0.063,
+  "P_fail_runway": 0.0,
+  "cells": {
+   "light head-on": {
+    "n": 645,
+    "P_fail": 0.0
+   },
+   "light NE": {
+    "n": 179,
+    "P_fail": 0.0
+   },
+   "light SE": {
+    "n": 94,
+    "P_fail": 0.0
+   },
+   "medium head-on": {
+    "n": 537,
+    "P_fail": 0.0
+   },
+   "medium NE": {
+    "n": 154,
+    "P_fail": 0.12337662337662338
+   },
+   "medium SE": {
+    "n": 69,
+    "P_fail": 0.6231884057971014
+   },
+   "strong head-on": {
+    "n": 234,
+    "P_fail": 0.017094017094017096
+   },
+   "strong NE": {
+    "n": 61,
+    "P_fail": 0.5409836065573771
+   },
+   "strong SE": {
+    "n": 27,
+    "P_fail": 1.0
+   }
+  },
+  "d_success_mean": 6.193976768411597,
+  "d_success_p95": 9.08932848078892,
+  "d_success_max": 9.749276221101999,
+  "margin_mean": 3.7956521044252822
+ },
+ "decision_rule": {
+  "P_fail": 0.0055,
+  "P_fail_crosswind": 0.0055,
+  "P_fail_runway": 0.0,
+  "cells": {
+   "light head-on": {
+    "n": 645,
+    "P_fail": 0.0
+   },
+   "light NE": {
+    "n": 179,
+    "P_fail": 0.0
+   },
+   "light SE": {
+    "n": 94,
+    "P_fail": 0.0
+   },
+   "medium head-on": {
+    "n": 537,
+    "P_fail": 0.0
+   },
+   "medium NE": {
+    "n": 154,
+    "P_fail": 0.045454545454545456
+   },
+   "medium SE": {
+    "n": 69,
+    "P_fail": 0.0
+   },
+   "strong head-on": {
+    "n": 234,
+    "P_fail": 0.0
+   },
+   "strong NE": {
+    "n": 61,
+    "P_fail": 0.06557377049180328
+   },
+   "strong SE": {
+    "n": 27,
+    "P_fail": 0.0
+   }
+  },
+  "d_success_mean": 5.350470180241379,
+  "d_success_p95": 7.738155988710896,
+  "d_success_max": 8.093365765976891,
+  "margin_mean": 4.649148019776624
+ }
+}
