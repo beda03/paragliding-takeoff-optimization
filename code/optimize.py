@@ -89,8 +89,12 @@ def J_rule(p):
     d, pf, c = evaluate_rule(pc)
     return d - LAM*c + 200*max(0, pf-EPS) + 5*np.sum(np.abs(p-pc))
 
-def ci95(p, n):
-    return [max(0.0, p - 1.96*np.sqrt(p*(1-p)/n)), min(1.0, p + 1.96*np.sqrt(p*(1-p)/n))]
+def ci95(p, n, z=1.96):
+    # two-sided 95% Wilson score interval; unlike the normal approximation it stays
+    # inside [0, 1] and is reliable for failure rates close to zero
+    c = (p + z*z/(2*n)) / (1 + z*z/n)
+    h = z*np.sqrt(p*(1-p)/n + z*z/(4*n*n)) / (1 + z*z/n)
+    return [max(0.0, c - h), min(1.0, c + h)]
 
 def run_methods(f, grid, x0, sigma0, lb, ub, fmt):
     res = {}; t0 = time.time(); best = (1e9, None)

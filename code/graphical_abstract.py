@@ -16,7 +16,7 @@ plt.rcParams.update({'font.family': 'sans-serif', 'font.size': 11, 'text.color':
 
 C = json.load(open(os.path.join(HERE, 'results.json')))['comparison']
 rule = C['decision_rule']['x']
-plans = [('Mean-wind\nplan', C['deterministic_plan']['test']), ('Best fixed\nheading', C['stochastic_plan']['test']),
+plans = [('Deterministic\nplan', C['deterministic_plan']['test']), ('Fixed\nplan', C['stochastic_plan']['test']),
          ('Decision\nrule', C['decision_rule']['test'])]
 
 fig = plt.figure(figsize=(13, 5.2))
@@ -72,7 +72,7 @@ ax.spines['left'].set_color(BASE); ax.spines['bottom'].set_color(BASE)
 ax.tick_params(colors=INK2, length=0, pad=6, axis='x'); ax.tick_params(colors=INK2, axis='y')
 ax.grid(axis='y', color=GRID, zorder=0)
 fig.text(0.70, 0.86, '3  Result', fontsize=13, weight='bold', va='top')
-fig.text(0.70, 0.81, 'Run near the fall line in light wind, turn into the\nwind as it strengthens (a = %.0f°, b = %.2f):\nfailure %.0f× lower than the best fixed heading.'
+fig.text(0.70, 0.81, 'Run near the fall line in light wind, turn into the\nwind as it strengthens (a = %.0f°, b = %.2f):\nfailure %.0f× lower than the fixed plan.'
          % (rule[0], rule[1], C['stochastic_plan']['test']['P_fail'] / C['decision_rule']['test']['P_fail']),
          fontsize=9.5, color=INK2, va='top')
 

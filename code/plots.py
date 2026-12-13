@@ -67,15 +67,15 @@ def fig_run_vs_wind():
     W = np.linspace(0, 12.5, 60)
     d = [sim.run(0, 10, w, 0)[0] for w in W]
     ax.plot(W, d, color=C2, lw=2, label='Simulator, 21 m² wing, 82 kg, head-on wind', zorder=4)
-    ax.set_xlabel('Head-on wind component W·cos(θ) (m/s)'); ax.set_ylabel('Run length (m)')
+    ax.set_xlabel('Head-on wind component W·cos δ (m/s)'); ax.set_ylabel('Run length (m)')
     ax.set_xlim(0, max(12.7, max(weff) + 0.3)); ax.set_ylim(0, max(10, max(x['d'] for x in fit) + 0.5)); ax.set_title('Run length against wind')
     ax.legend(loc='upper right'); save(fig, '2_run_vs_wind.png')
 
 
 def fig_methods():
     r = load('results.json')
-    ms = [('grid', 'Grid', C1), ('nelder_mead', 'Nelder-Mead', C2), ('cma_es', 'CMA-ES', C3)]
-    probs = (('fixed_plan', 'Fixed plan (θ, s0, t)'), ('decision_rule', 'Decision rule (a, b, W_ref, s0)'))
+    ms = [('grid', 'Grid', C1), ('nelder_mead', 'Nelder–Mead', C2), ('cma_es', 'CMA-ES', C3)]
+    probs = (('fixed_plan', r'Fixed plan ($\theta$, $s_0$, $t_d$)'), ('decision_rule', r'Decision rule ($a$, $b$, $W_{ref}$, $s_0$)'))
     # wide version (two panels side by side) and column version (stacked, for a two-column paper)
     for name, shape, size, fs in (('3_optimizer_comparison.png', (1, 2), (8.4, 3.4), 8.5),
                                   ('3_optimizer_comparison_column.png', (2, 1), (3.6, 4.4), 8)):
@@ -98,7 +98,7 @@ def fig_methods():
 
 def fig_plans():
     c = load('results.json')['comparison']
-    plans = [('deterministic_plan', 'Deterministic\n(mean wind)', C1), ('stochastic_plan', 'Stochastic\nfixed plan', C2), ('decision_rule', 'Decision rule\n(windsock)', C3)]
+    plans = [('deterministic_plan', 'Deterministic\n(mean wind)', C1), ('stochastic_plan', 'Fixed plan\n(stochastic)', C2), ('decision_rule', 'Decision rule\n(windsock)', C3)]
     fig, axs = plt.subplots(1, 2, figsize=(8.4, 3.6))
     pf = [100*c[k]['test']['P_fail'] for k, _, _ in plans]
     lo = [pf[i] - 100*c[k]['test']['P_fail_ci95'][0] for i, (k, _, _) in enumerate(plans)]
@@ -136,7 +136,7 @@ def fig_decision_table():
         for i in range(len(Ws)):
             for j in range(len(phis)):
                 ax.text(j, i, '%+d' % int(round(M[i, j])) if round(M[i, j]) else '0', ha='center', va='center', fontsize=8.5, color='white' if abs(M[i, j]) > 35 else INK)
-        ax.set_xticks(range(len(phis))); ax.set_xticklabels(['%+d' % p for p in phis])
+        ax.set_xticks(range(len(phis))); ax.set_xticklabels(['%+d' % p if p else '0' for p in phis])
         ax.set_yticks(range(len(Ws))); ax.set_yticklabels(Ws); ax.grid(False); ax.set_title(title)
         ax.set_xlabel('Wind from (deg from east; − = NE, + = SE)')
         for s in ax.spines.values(): s.set_visible(False)

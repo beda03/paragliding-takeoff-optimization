@@ -38,7 +38,7 @@ for col, (name, (sx, sy), title) in enumerate(zip(SHOTS, SOCK, TITLES)):
         a.set_xticks([]); a.set_yticks([])
         for s_ in a.spines.values():
             s_.set_color(c); s_.set_linewidth(0.6 if a is ax else 1.0)
-fig.text(0.5, 0.008, 'Sock about 70\u00b0 from vertical \u2192 class Orta, about 5\u20137 m/s',
+fig.text(0.5, 0.008, 'Sock about 70\u00b0 from vertical \u2192 medium wind, about 5\u20137 m/s',
          ha='center', va='bottom', fontsize=7, color=MUTED)
 fig.subplots_adjust(left=0.01, right=0.99, top=0.955, bottom=0.05, wspace=0.04, hspace=0.12)
 os.makedirs(os.path.join(ROOT, 'figures'), exist_ok=True)
