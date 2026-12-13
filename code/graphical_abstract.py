@@ -64,7 +64,7 @@ bars = ax.bar(range(3), pf, width=0.62, color=cols, zorder=3)
 ax.axhline(5, color=INK2, lw=1.2, ls='--', zorder=2)
 ax.text(2.42, 5.6, 'limit ε = 5%', ha='right', fontsize=9.5, color=INK2)
 for i, (v, p) in enumerate(zip(pf, plans)):
-    ax.text(i, v + 0.6, '%.1f%%' % v, ha='center', fontsize=12, weight='bold', color=INK)
+    ax.text(i, v + 0.6, '%.1f%%' % (int(v * 10 + 0.5 + 1e-9) / 10), ha='center', fontsize=12, weight='bold', color=INK)
 ax.set_xticks(range(3)); ax.set_xticklabels(['%s\nrun %.1f m' % (p[0], p[1]['E_d']) for p in plans], fontsize=10)
 ax.set_ylim(0, max(pf) * 1.2); ax.set_ylabel('Failure probability (test, %)', color=INK2)
 for s in ('top', 'right'): ax.spines[s].set_visible(False)

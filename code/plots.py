@@ -105,7 +105,7 @@ def fig_plans():
     hi = [100*c[k]['test']['P_fail_ci95'][1] - pf[i] for i, (k, _, _) in enumerate(plans)]
     axs[0].bar(range(3), pf, color=[p[2] for p in plans], width=0.6, yerr=[lo, hi], ecolor=INK2, capsize=3, edgecolor='white', linewidth=2)
     axs[0].axhline(5, color=INK2, lw=1, ls='--'); axs[0].text(2.45, 5.6, 'ε = 5%', color=INK2, fontsize=8.5, ha='right')
-    for i, v in enumerate(pf): axs[0].text(i + 0.33, v + 0.4, '%.1f%%' % v, fontsize=9, color=INK)
+    for i, v in enumerate(pf): axs[0].text(i + 0.33, v + 0.4, '%.1f%%' % (int(v * 10 + 0.5 + 1e-9) / 10), fontsize=9, color=INK)
     axs[0].set_ylabel('Failure probability (%)'); axs[0].set_title('Failure probability, 2000 test scenarios')
     ed = [c[k]['test']['E_d'] for k, _, _ in plans]
     axs[1].bar(range(3), ed, color=[p[2] for p in plans], width=0.6, edgecolor='white', linewidth=2)
@@ -118,7 +118,7 @@ def fig_plans():
     fig, ax = plt.subplots(figsize=(3.6, 3.0))
     ax.bar(range(3), pf, color=[p[2] for p in plans], width=0.6, yerr=[lo, hi], ecolor=INK2, capsize=3, edgecolor='white', linewidth=2)
     ax.axhline(5, color=INK2, lw=1, ls='--'); ax.text(2.45, 5.6, 'ε = 5%', color=INK2, fontsize=8.5, ha='right')
-    for i, v in enumerate(pf): ax.text(i + 0.33, v + 0.4, '%.1f%%' % v, fontsize=9, color=INK)
+    for i, v in enumerate(pf): ax.text(i + 0.33, v + 0.4, '%.1f%%' % (int(v * 10 + 0.5 + 1e-9) / 10), fontsize=9, color=INK)
     ax.set_ylabel('Failure probability (%)')
     ax.set_xticks(range(3)); ax.grid(axis='x', visible=False)
     ax.set_xticklabels(['%s\nE[d] %.2f m' % (p[1].split('\n')[0], e) for p, e in zip(plans, ed)], fontsize=8.5)
